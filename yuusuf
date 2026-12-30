@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #123456, #2196f3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    width: 350px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #0004;
+}
+
+h2 {
+    text-align: center;
+    color: #123456;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+#message {
+    text-align: center;
+    color: green;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration</h2>
+
+    <form id="registrationForm">
+
+        <input type="text" id="name"
+        placeholder="Full Name" required>
+
+        <input type="email" id="email"
+        placeholder="Email Address" required>
+
+        <input type="tel" id="phone"
+        placeholder="Phone Number" required>
+
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>Computer Science</option>
+            <option>Business Administration</option>
+            <option>Health Science</option>
+            <option>Accounting</option>
+        </select>
+
+        <button type="submit">Register Now</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    document.getElementById("message").innerText =
+    "Congratulations " + name + "! Registration successful.";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
